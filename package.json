@@ -1,0 +1,20 @@
+{
+  "name": "local-lending-tracker",
+  "version": "1.0.0",
+  "description": "Local admin app for monthly-interest loans, payments, and WhatsApp reminders",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node interest.test.js && node reminders.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "sqlite3": "^5.1.7",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}
