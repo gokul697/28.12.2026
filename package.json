@@ -1,20 +1,38 @@
 {
-  "name": "local-lending-tracker",
+  "name": "financeflow",
   "version": "1.0.0",
-  "description": "Local admin app for monthly-interest loans, payments, and WhatsApp reminders",
-  "main": "server.js",
+  "private": true,
   "scripts": {
-    "start": "node server.js",
-    "test": "node interest.test.js && node reminders.test.js"
-  },
-  "engines": {
-    "node": ">=18"
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "test": "vitest run",
+    "db:migrate": "prisma migrate deploy",
+    "db:dev": "prisma migrate dev"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "node-cron": "^3.0.3",
-    "qrcode": "^1.5.4",
-    "sqlite3": "^5.1.7",
-    "whatsapp-web.js": "^1.26.0"
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@vercel/functions": "3.3.5",
+    "dotenv": "17.2.3",
+    "next": "16.5.3",
+    "pg": "8.16.3",
+    "prisma": "7.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.27",
+    "@types/pg": "8.16.0",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.5.3",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "4.0.16"
   }
 }

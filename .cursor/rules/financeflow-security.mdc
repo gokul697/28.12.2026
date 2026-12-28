@@ -1,0 +1,17 @@
+---
+description: FinanceFlow admin login, Supabase, and Vercel security
+alwaysApply: true
+---
+
+# FinanceFlow security
+
+- Require one administrator PIN. Hash the PIN with scrypt. Store the hash, never the PIN.
+- Protect every private page and API with a signed, httpOnly session cookie.
+- Rate-limit login attempts.
+- Enable Row Level Security on every public-schema table. Do not grant loan tables to `anon` or `authenticated`.
+- Keep `SUPABASE_SERVICE_ROLE_KEY` and database passwords off the browser and out of `NEXT_PUBLIC_` variables.
+- Use environment variables on Vercel for `DATABASE_URL`, `DIRECT_URL`, and `SESSION_SECRET`. Marketplace fallbacks `POSTGRES_PRISMA_URL` and `POSTGRES_URL_NON_POOLING` are allowed on the server only.
+- Confirm destructive and important financial actions before they run.
+- Do not log borrower phone numbers, PINs, or full database URLs.
+
+Example: `/api/loans` returns `401` when the session cookie is missing.

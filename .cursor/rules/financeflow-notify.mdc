@@ -1,0 +1,16 @@
+---
+description: FinanceFlow overdue alerts and borrower reminders
+globs: **/*remind*,**/*alert*,**/*notify*,**/app/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# FinanceFlow notifications
+
+- Calculate Due and Overdue from the loan schedule and unpaid interest.
+- Show overdue borrowers on the Dashboard as the first alert.
+- Log each reminder so the same overdue month is not sent twice without a new confirmation.
+- Do not mark a payment as paid without admin confirmation.
+- Never send a borrower message until the admin taps Send reminder and confirms.
+- Open a WhatsApp message the admin can review. Do not claim automatic iPhone push until it is verified.
+
+Example: after the due day passes and interest is unpaid, the Dashboard lists the borrower as Overdue with Send reminder.

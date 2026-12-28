@@ -1,0 +1,18 @@
+---
+description: FinanceFlow accessibility for a 75+ admin on a phone
+globs: **/*.{tsx,css}
+alwaysApply: false
+---
+
+# FinanceFlow accessibility
+
+- Design mobile-first for an iPhone.
+- Use large text, clear labels, and high contrast.
+- Use touch targets of at least 48×48 pixels.
+- Use plain language: Due, Overdue, Paid, Record payment.
+- Keep navigation to Dashboard, Borrowers, Add loan, and Settings.
+- Show status with words, not color alone.
+- Avoid decorative animation.
+- Confirm Save loan, Record payment, Close loan, and Send reminder.
+
+Example: the Overdue badge says `Overdue` and uses a high-contrast border.

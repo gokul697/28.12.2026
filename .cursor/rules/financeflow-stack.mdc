@@ -1,0 +1,18 @@
+---
+description: FinanceFlow stack for Vercel, Next.js, and Supabase
+alwaysApply: true
+---
+
+# FinanceFlow stack
+
+- Build the admin app with Next.js App Router and TypeScript.
+- Host the app on Vercel. Keep long-running servers and local SQLite out of this project.
+- Store loan records in Supabase Postgres. Reach the database only from server code through Prisma.
+- Use `DATABASE_URL` for pooled queries and `DIRECT_URL` for Prisma migrations.
+- Accept Vercel Marketplace names as fallbacks: `POSTGRES_PRISMA_URL`, `POSTGRES_URL`, and `POSTGRES_URL_NON_POOLING`.
+- Style with CSS: `globals.css`, CSS modules, and CSS custom properties.
+- Validate Route Handler input with Zod. Return `{ ok: true, data }` or `{ ok: false, error }`.
+- Read the installed Next.js guide in `node_modules/next/dist/docs/` before using an API.
+- Keep secrets in environment variables. Never commit `.env` files.
+
+Example: a payment Route Handler reads the session cookie, validates the body with Zod, then writes through Prisma.

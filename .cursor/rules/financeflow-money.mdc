@@ -1,0 +1,21 @@
+---
+description: FinanceFlow money, interest, payment, and loan API rules
+globs: **/*interest*,**/*payment*,**/*loan*,**/*money*,**/*ledger*,**/prisma/**,**/app/api/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# FinanceFlow money rules
+
+- Store money as integer paise in `bigint`. Store rates as integer basis points.
+- Use integer arithmetic for interest. Round half-up to the nearest paisa and test that rule.
+- Keep principal and interest as separate amounts and separate payment types.
+- Record payments; do not overwrite or delete loan or payment history.
+- Write corrections as new audit records.
+- Make payment and balance updates transactional and idempotent.
+- Validate API input with Zod before touching Postgres.
+- Keep interest math in dedicated tested services, such as `lib/interest.ts`.
+- Compute Due, Overdue, and Paid from the loan schedule and unpaid interest.
+- Confirm important financial actions in the admin UI.
+- Keep Prisma and `DATABASE_URL` on the server. Do not send borrower rows through the browser database client.
+
+Example: lend 1000000 paise at 200 bps → monthly interest is 20000 paise until remaining principal changes.

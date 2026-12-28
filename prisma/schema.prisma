@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Borrower {
+  id        BigInt   @id @default(autoincrement())
+  name      String
+  phone     String
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  loans     Loan[]
+
+  @@map("borrowers")
+}
+
+model Loan {
+  id                      BigInt    @id @default(autoincrement())
+  borrowerId              BigInt    @map("borrower_id")
+  principalPaise          BigInt    @map("principal_paise")
+  remainingPrincipalPaise BigInt    @map("remaining_principal_paise")
+  monthlyRateBps          Int       @map("monthly_rate_bps")
+  startDate               DateTime  @map("start_date") @db.Date
+  dueDay                  Int       @map("due_day")
+  status                  String    @default("active")
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  borrower                Borrower  @relation(fields: [borrowerId], references: [id])
+  payments                Payment[]
+  reminders               Reminder[]
+
+  @@index([borrowerId])
+  @@map("loans")
+}
+
+model Payment {
+  id             BigInt   @id @default(autoincrement())
+  loanId         BigInt   @map("loan_id")
+  amountPaise    BigInt   @map("amount_paise")
+  type           String
+  date           DateTime @db.Date
+  notes          String?
+  idempotencyKey String   @unique @map("idempotency_key")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  loan           Loan     @relation(fields: [loanId], references: [id])
+
+  @@index([loanId])
+  @@map("payments")
+}
+
+model Reminder {
+  id     BigInt   @id @default(autoincrement())
+  loanId BigInt   @map("loan_id")
+  month  String
+  sentAt DateTime @default(now()) @map("sent_at") @db.Timestamptz(6)
+  loan   Loan     @relation(fields: [loanId], references: [id])
+
+  @@unique([loanId, month])
+  @@index([loanId])
+  @@map("reminders")
+}
+
+model Setting {
+  key   String @id
+  value String
+
+  @@map("settings")
+}
+
+model AuditEvent {
+  id        BigInt   @id @default(autoincrement())
+  action    String
+  entity    String
+  entityId  String   @map("entity_id")
+  detail    String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("audit_events")
+}
+
+model LoginAttempt {
+  id        BigInt   @id @default(autoincrement())
+  ip        String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([ip, createdAt])
+  @@map("login_attempts")
+}
